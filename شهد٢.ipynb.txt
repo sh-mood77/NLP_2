@@ -1,0 +1,519 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "8reCoU7J3t56"
+      },
+      "outputs": [],
+      "source": [
+        "import spacy"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "nlp = spacy.load('en_core_web_sm')"
+      ],
+      "metadata": {
+        "id": "cX9wswHO31sM"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "doc = nlp(\"Tesla isn't looking into startups anymore.\")"
+      ],
+      "metadata": {
+        "id": "5YJDuTI54DEx"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for token in doc:\n",
+        "    print(token.text)\n",
+        "    print(token.pos_)\n",
+        "    print(token.dep_)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "tsraUNZM4Z9L",
+        "outputId": "c518bb45-e2cf-4375-ae82-a54bc7dd1ccb"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Tesla\n",
+            "PROPN\n",
+            "nsubj\n",
+            "is\n",
+            "AUX\n",
+            "aux\n",
+            "n't\n",
+            "PART\n",
+            "neg\n",
+            "looking\n",
+            "VERB\n",
+            "ROOT\n",
+            "into\n",
+            "ADP\n",
+            "prep\n",
+            "startups\n",
+            "NOUN\n",
+            "pobj\n",
+            "anymore\n",
+            "ADV\n",
+            "advmod\n",
+            ".\n",
+            "PUNCT\n",
+            "punct\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "token.text\n",
+        "token.lemma_\n",
+        "token.pos_\n",
+        "token.tag_\n",
+        "token.shape_\n",
+        "token.is_alpha\n",
+        "token.is_stop"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "vI4yFpDH4cL0",
+        "outputId": "be10ad34-2ce4-4b26-dcd7-af80200fcd67"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "False"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 5
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "doc = nlp(\"It is better to give than to receive.\")"
+      ],
+      "metadata": {
+        "id": "VtFIrfHa4ivk"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "doc[2]\n",
+        "doc[2:5]\n",
+        "doc[-4:]"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "i6sNyLYL4qG8",
+        "outputId": "f508790d-8392-44fe-af7e-a99c919ffbe7"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "than to receive."
+            ]
+          },
+          "metadata": {},
+          "execution_count": 7
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "doc = nlp(\"spaCy processes text. Tokenization creates tokens. Stemming reduces words.\")"
+      ],
+      "metadata": {
+        "id": "p2eqC73T4uzL"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "doc.sents"
+      ],
+      "metadata": {
+        "id": "ccDsoUW640ML",
+        "outputId": "2d3cf4f0-0864-4499-c91b-25bb22ac4d33",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "<_cython_3_3_2.generator at 0x7d42f1eea350>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 17
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "mystring = \"We're moving to L.A.! Send an email to support@example.com or visit https://www.example.com.\"\n",
+        "doc = nlp(mystring)"
+      ],
+      "metadata": {
+        "id": "Wur1XnH443Q1"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for token in doc:\n",
+        "    print(token.text)\n",
+        "\n",
+        "len(doc)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iZszG4Ra57cg",
+        "outputId": "e8c6012b-6284-43b2-b17c-8384cd152ee6"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "We\n",
+            "'re\n",
+            "moving\n",
+            "to\n",
+            "L.A.\n",
+            "!\n",
+            "Send\n",
+            "an\n",
+            "email\n",
+            "to\n",
+            "support@example.com\n",
+            "or\n",
+            "visit\n",
+            "https://www.example.com\n",
+            ".\n"
+          ]
+        },
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "15"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 19
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for ent in doc.ents:\n",
+        "    print(ent.text)\n",
+        "    print(ent.label_)\n",
+        "    print(spacy.explain(ent.label_))\n",
+        "\n",
+        "print(len(doc.ents))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1lD9TOyA6ABc",
+        "outputId": "cc966fa4-8e5f-4f4a-fa64-ceb08aba327f"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Apple\n",
+            "ORG\n",
+            "Companies, agencies, institutions, etc.\n",
+            "Hong Kong\n",
+            "GPE\n",
+            "Countries, cities, states\n",
+            "$6 million\n",
+            "MONEY\n",
+            "Monetary values, including unit\n",
+            "3\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "for ent in doc.ents:\n",
+        "    print(ent.text)\n",
+        "    print(ent.label_)\n",
+        "    print(spacy.explain(ent.label_))\n",
+        "\n",
+        "print(len(doc.ents))"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "x3Zj8G7r6Dk1",
+        "outputId": "f1c3ab21-3a8d-4eb5-d215-9e69ff1067f7"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Apple\n",
+            "ORG\n",
+            "Companies, agencies, institutions, etc.\n",
+            "Hong Kong\n",
+            "GPE\n",
+            "Countries, cities, states\n",
+            "$6 million\n",
+            "MONEY\n",
+            "Monetary values, including unit\n",
+            "3\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "doc = nlp(\"Autonomous cars shift insurance liability toward manufacturers.\")"
+      ],
+      "metadata": {
+        "id": "2rA_ZSck6V8d"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "doc.noun_chunks"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "t93yfslb6naX",
+        "outputId": "8f18d7b6-c560-4ba3-a2d4-5d6c90f0a1fc"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "<_cython_3_3_2.generator at 0x7d42f1eeafd0>"
+            ]
+          },
+          "metadata": {},
+          "execution_count": 26
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from nltk.stem.porter import PorterStemmer\n",
+        "\n",
+        "p_stemmer = PorterStemmer()\n",
+        "\n",
+        "words = ['run', 'runner', 'running', 'ran', 'runs', 'easily', 'fairly']"
+      ],
+      "metadata": {
+        "id": "BxgZ_DDX6qcH"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "p_stemmer.stem('running')"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 35
+        },
+        "id": "dhTtywGz6tuk",
+        "outputId": "4934a312-6a35-4780-a82f-b7d427b70a60"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "'run'"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            }
+          },
+          "metadata": {},
+          "execution_count": 29
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from nltk.stem.snowball import SnowballStemmer\n",
+        "\n",
+        "s_stemmer = SnowballStemmer('english')"
+      ],
+      "metadata": {
+        "id": "qJBHcjsz6-xz"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "s_stemmer.stem('running')"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 35
+        },
+        "id": "dFOvtNDR7Hx4",
+        "outputId": "4af446f6-8647-423e-bae8-b5e0729a1912"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "'run'"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            }
+          },
+          "metadata": {},
+          "execution_count": 32
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "phrase = 'I am meeting him tomorrow at the meeting'"
+      ],
+      "metadata": {
+        "id": "3Ni293oF7S8I"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "phrase.split('running')\n",
+        "p_stemmer.stem('running')\n",
+        "s_stemmer.stem('running')"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 35
+        },
+        "id": "HibU7l7-7eCy",
+        "outputId": "326ef9a4-ee4b-49dd-b819-8088a6fee9e9"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "execute_result",
+          "data": {
+            "text/plain": [
+              "'run'"
+            ],
+            "application/vnd.google.colaboratory.intrinsic+json": {
+              "type": "string"
+            }
+          },
+          "metadata": {},
+          "execution_count": 35
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [],
+      "metadata": {
+        "id": "HqPxgNLB7WCH"
+      }
+    }
+  ]
+}
